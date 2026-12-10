@@ -157,6 +157,7 @@ a,
 .gallery-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#080a0b;cursor:zoom-in}
 .gallery-card-meta{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;color:var(--muted);font-size:10px}
 .gallery-card-meta strong{color:var(--gold2);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gallery-delete{flex:0 0 auto;border:1px solid rgba(230,164,154,.35);background:transparent;color:#e6a49a;padding:4px 8px;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}.gallery-delete:active{background:rgba(230,164,154,.14)}.gallery-delete:disabled{opacity:.5;cursor:wait}
 .gallery-empty{grid-column:1/-1;text-align:center;padding:45px 12px;border:1px dashed rgba(216,182,106,.2);color:var(--muted);font-size:13px;line-height:2}
 .gallery-lightbox{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.9);display:none;place-items:center;padding:22px}
 .gallery-lightbox.open{display:grid}
@@ -620,9 +621,9 @@ function undo(){const prev=hist.pop();if(!prev)return;FX.undo();flip(()=>grid.ap
     if(!items.length){grid.innerHTML='<div class="gallery-empty">المعرض فارغ حالياً.<br>كن أول من يشارك صورة ✧</div>';return}
     grid.innerHTML=items.map((item,i)=>{
       const publicUrl=client.storage.from(BUCKET).getPublicUrl(item.object_path).data.publicUrl;
-      return `<article class="gallery-card" style="animation-delay:${Math.min(i,8)*35}ms">
+      return `<article class="gallery-card" data-image-id="${escapeHtml(item.id)}" data-object-path="${escapeHtml(item.object_path)}" style="animation-delay:${Math.min(i,8)*35}ms">
         <img src="${escapeHtml(publicUrl)}" alt="صورة شاركها أحد الزوار" loading="lazy" data-full="${escapeHtml(publicUrl)}">
-        <div class="gallery-card-meta"><strong>${escapeHtml(item.nickname||'زائر')}</strong><span>${escapeHtml(niceDate(item.created_at))}</span></div>
+        <div class="gallery-card-meta"><strong>${escapeHtml(item.nickname||'زائر')}</strong><span>${escapeHtml(niceDate(item.created_at))}</span><button class="gallery-delete" type="button" aria-label="حذف الصورة" title="حذف الصورة">حذف ✕</button></div>
       </article>`;
     }).join('');
   }
@@ -694,7 +695,32 @@ function undo(){const prev=hist.pop();if(!prev)return;FX.undo();flip(()=>grid.ap
     }
   });
 
-  grid.addEventListener('click',e=>{
+  grid.addEventListener('click',async e=>{
+    const deleteButton=e.target.closest('.gallery-delete');
+    if(deleteButton){
+      const card=deleteButton.closest('.gallery-card');
+      const imageId=card?.dataset.imageId;
+      const objectPath=card?.dataset.objectPath;
+      if(!imageId||!objectPath)return;
+      deleteButton.disabled=true;
+      deleteButton.textContent='جارٍ الحذف…';
+      try{
+        const {error:storageError}=await client.storage.from(BUCKET).remove([objectPath]);
+        if(storageError)throw storageError;
+        const {error:rowError}=await client.from('gallery_images').delete().eq('id',imageId);
+        if(rowError)throw rowError;
+        card.remove();
+        const remaining=grid.querySelectorAll('.gallery-card').length;
+        count.textContent=`${remaining} صورة`;
+        if(!remaining)grid.innerHTML='<div class="gallery-empty">المعرض فارغ حالياً.<br>كن أول من يشارك صورة ✧</div>';
+      }catch(error){
+        deleteButton.disabled=false;
+        deleteButton.textContent='حذف ✕';
+        setStatus(error.message||'تعذر حذف الصورة. تحقق من صلاحيات Supabase.','error');
+        console.error('Supabase gallery delete error:',error);
+      }
+      return;
+    }
     const img=e.target.closest('img[data-full]');if(!img)return;
     const box=document.getElementById('galleryLightbox');box.querySelector('img').src=img.dataset.full;box.classList.add('open');
   });
