@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - 'syriano-learning-members-admin.zip'
+      - 'Syriano-1.zip'
 
 permissions:
   contents: write
@@ -24,7 +24,7 @@ jobs:
       - name: Extract project
         run: |
           set -e
-          unzip -q syriano-learning-members-admin.zip -d "$RUNNER_TEMP/extracted"
+          unzip -q Syriano-1.zip -d "$RUNNER_TEMP/extracted"
           test -d "$RUNNER_TEMP/extracted/syriano"
 
       - name: Replace project files
@@ -32,10 +32,10 @@ jobs:
           rsync -a --delete \
             --exclude='/.git/' \
             --exclude='/.github/' \
-            --exclude='/syriano-learning-members-admin.zip' \
+            --exclude='/Syriano-1.zip' \
             "$RUNNER_TEMP/extracted/syriano/" ./
 
-          rm -f syriano-learning-members-admin.zip
+          rm -f Syriano-1.zip
 
       - name: Save changes
         run: |
