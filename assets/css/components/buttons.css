@@ -1,0 +1,87 @@
+/* ============================================================
+   components/buttons.css — Buttons (.btn) with gold sheen.
+   ============================================================ */
+
+.btn {
+  border: 1px solid var(--gold);
+  padding: 13px 25px;
+  border-radius: 3px;
+  text-decoration: none;
+  color: var(--gold2);
+  font-size: 14px;
+  transition: .3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(216,182,106,.045);
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: linear-gradient(120deg,#b58a3d,#f0d99c);
+  color: #17130a;
+  border: 0;
+  font-weight: 700;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(216,182,106,.17);
+}
+
+.btn {
+  transition: box-shadow .3s,background .3s,border-color .3s,color .3s;
+}
+
+.btn:hover {
+  transform: none;
+}
+
+.btn span {
+  display: inline-block;
+  transition: transform .4s cubic-bezier(.2,1.2,.3,1);
+}
+
+.btn:hover span {
+  transform: translate(-4px,3px);
+}
+
+/* gold sheen on buttons */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: linear-gradient(255deg,transparent 40%,rgba(255,246,215,.36) 50%,transparent 60%);
+  transform: translateX(140%);
+}
+
+.btn.primary:after {
+  animation: sheen 6s ease-in-out 1.4s infinite;
+}
+
+.btn:not(.primary):hover:after {
+  transform: translateX(-140%);
+  transition: transform .9s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(140%);
+  }
+  30%,100% {
+    transform: translateX(-140%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:after,.seal-ring {
+    animation: none;
+  }
+}

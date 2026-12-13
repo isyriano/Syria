@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0d">
+<meta name="description" content="وصف الصفحة هنا">
+<title>عنوان الصفحة — مكتبة ديار</title>
+
+<!-- نفس الخطوط المستخدمة في الصفحة الرئيسية -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- التصميم المشترك (ألوان، أزرار، أقسام...). لاحظ ../ لأن هذه الصفحة داخل مجلد pages -->
+<link rel="stylesheet" href="../assets/css/main.css">
+
+<!-- ستايل خاص بهذه الصفحة فقط؟ أنشئ assets/css/pages/اسم-الصفحة.css وفعّل السطر التالي: -->
+<!-- <link rel="stylesheet" href="../assets/css/pages/اسم-الصفحة.css"> -->
+</head>
+<body>
+<div class="grain"></div>
+<div class="site">
+  <main>
+    <section>
+      <div class="section-head">
+        <div class="kicker">عنوان صغير</div>
+        <h2>عنوان الصفحة</h2>
+        <p>جملة تعريفية قصيرة.</p>
+      </div>
+
+      <!-- محتوى الصفحة هنا -->
+
+      <p style="text-align:center"><a class="btn" href="../index.html">← العودة للرئيسية</a></p>
+    </section>
+  </main>
+</div>
+
+<!--
+  ملاحظة عن الجافاسكربت:
+  ملفات assets/js/* مكتوبة للصفحة الرئيسية وتتوقع وجود عناصرها
+  (قائمة التنقل، شبكة الخدمات، المودال...). لا تضف ملفاً منها هنا إلا إذا كانت
+  عناصره موجودة في هذه الصفحة. لكود خاص بهذه الصفحة أنشئ:
+  assets/js/pages/اسم-الصفحة.js  ثم فعّل السطر التالي:
+-->
+<!-- <script src="../assets/js/pages/اسم-الصفحة.js" defer></script> -->
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* ============================================================
+   components/icon-morph.css — Icon swap animation (service icons + mobile menu ☰/×).
+   ============================================================ */
+
+.ic {
+  grid-area: 1/1;
+  transition: transform .55s cubic-bezier(.3,1.4,.5,1),opacity .35s,filter .35s;
+}
+
+.ic.b,.menu:not(.open) .ic.b {
+  opacity: 0;
+  transform: rotate(-90deg) scale(.3);
+  filter: blur(4px);
+}
+
+.service:hover .ic.a,.menu.open .ic.a {
+  opacity: 0;
+  transform: rotate(90deg) scale(.3);
+  filter: blur(4px);
+}
+
+.service:hover .ic.b,.menu.open .ic.b {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}

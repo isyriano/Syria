@@ -1,0 +1,21 @@
+/* ============================================================
+   base/scrollbar-selection.css — Custom scrollbar and text-selection colours.
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0d0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#6f5a2e,#b99650);
+  border-radius: 8px;
+}
+
+::selection {
+  background: rgba(216,182,106,.32);
+  color: #fff8e1;
+}

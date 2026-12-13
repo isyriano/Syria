@@ -1,0 +1,7 @@
+/* ============================================================
+   effects/counter.css — Tabular numerals for animated counters.
+   ============================================================ */
+
+.nc,#year {
+  font-variant-numeric: tabular-nums;
+}

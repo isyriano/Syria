@@ -1,0 +1,45 @@
+/* ============================================================
+   base/reset.css — Reset + page foundation: box-sizing, html/body, page background.
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: "IBM Plex Sans Arabic",sans-serif;
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background: radial-gradient(ellipse at 75% 15%,rgba(134,100,39,.16),transparent 42%),radial-gradient(ellipse at 15% 70%,rgba(51,76,73,.13),transparent 45%),#090b0d;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #8c7544 #0b0d0f;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Prevent the default blue tap highlight on touch devices */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}

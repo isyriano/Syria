@@ -1,0 +1,44 @@
+/* ============================================================
+   main.css — the ONLY stylesheet pages link to.
+   It just imports the other files, in order. Order matters
+   (later files can override earlier ones), so add new files
+   inside the right group and keep the groups in this order:
+   base → layout → sections → components → effects
+   ============================================================ */
+
+/* base */
+@import url("base/variables.css");
+@import url("base/reset.css");
+@import url("base/scrollbar-selection.css");
+@import url("base/animations.css");
+@import url("base/accessibility.css");
+
+/* layout */
+@import url("layout/page.css");
+@import url("layout/header.css");
+@import url("layout/section.css");
+@import url("layout/footer.css");
+
+/* sections */
+@import url("sections/hero.css");
+@import url("sections/about.css");
+@import url("sections/services.css");
+@import url("sections/method.css");
+@import url("sections/contact.css");
+
+/* components */
+@import url("components/buttons.css");
+@import url("components/audio-control.css");
+@import url("components/sound-toggle.css");
+@import url("components/icon-morph.css");
+@import url("components/modal.css");
+@import url("components/toast.css");
+
+/* effects */
+@import url("effects/canvas-layers.css");
+@import url("effects/reveal.css");
+@import url("effects/spotlight.css");
+@import url("effects/heading-glint.css");
+@import url("effects/scroll-progress.css");
+@import url("effects/cursor-halo.css");
+@import url("effects/counter.css");

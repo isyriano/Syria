@@ -1,0 +1,9 @@
+/* ============================================================
+   base/animations.css — Keyframes shared by more than one component.
+   ============================================================ */
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

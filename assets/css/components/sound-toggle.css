@@ -1,0 +1,57 @@
+/* ============================================================
+   components/sound-toggle.css — Sound-effects on/off button (◆).
+   ============================================================ */
+
+/* sound toggle */
+
+.fx-control {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: rgba(10,12,14,.88);
+  backdrop-filter: blur(12px);
+  color: var(--gold2);
+  font: 17px "IBM Plex Sans Arabic",sans-serif;
+  cursor: pointer;
+}
+
+.fx-control span {
+  display: block;
+  transition: transform .6s cubic-bezier(.2,1.2,.3,1),opacity .35s;
+  text-shadow: 0 0 14px rgba(242,223,170,.55);
+}
+
+.fx-control:hover span {
+  transform: rotate(45deg) scale(1.12);
+}
+
+.fx-control.off span {
+  opacity: .35;
+  text-shadow: none;
+}
+
+.fx-control.off:after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 1px;
+  background: var(--gold);
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 760px) {
+  .fx-control {
+    right: 12px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+  }
+}

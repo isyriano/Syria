@@ -1,0 +1,13 @@
+/* ============================================================
+   base/variables.css — Design tokens — colours and shared values (CSS variables). Change the palette here.
+   ============================================================ */
+
+:root {
+  --bg: #090b0d;
+  --panel: #111518;
+  --gold: #d8b66a;
+  --gold2: #f2dfaa;
+  --white: #f4f0e7;
+  --muted: #a9a69d;
+  --line: rgba(216,182,106,.2);
+}

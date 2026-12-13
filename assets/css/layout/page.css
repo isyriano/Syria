@@ -1,0 +1,8 @@
+/* ============================================================
+   layout/page.css — Page wrapper that sits above the background canvases.
+   ============================================================ */
+
+.site {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,17 @@
+/* ============================================================
+   effects/spotlight.css — Cursor spotlight glow on cards / contact box.
+   ============================================================ */
+
+.service:after,.contact-box:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s;
+  background: radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(242,223,170,.15),transparent 70%);
+}
+
+.service:hover:after,.contact-box:hover:after {
+  opacity: 1;
+}

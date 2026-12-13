@@ -1,0 +1,34 @@
+/* ============================================================
+   effects/heading-glint.css — Gold glint that sweeps across headings.
+   ============================================================ */
+
+/* heading: one gold glint when it appears */
+
+.section-head h2,.contact-box h2 {
+  background: linear-gradient(100deg,#f2dfaa 0%,#f2dfaa 32%,#fff7da 50%,#f2dfaa 68%,#f2dfaa 100%);
+  background-size: 250% 100%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.section-head.visible h2,.contact-box.visible h2 {
+  animation: gshine 3.2s cubic-bezier(.3,.6,.3,1) .5s 1 both;
+}
+
+@keyframes gshine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-head.visible h2,.contact-box.visible h2 {
+    animation: none;
+  }
+}

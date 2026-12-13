@@ -1,0 +1,123 @@
+/* ============================================================
+   sections/hero.css — Home / hero section.
+   ============================================================ */
+
+.hero {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 130px 22px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ornament {
+  position: absolute;
+  width: min(78vw,720px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(216,182,106,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(216,182,106,.018),0 0 0 62px rgba(216,182,106,.014),inset 0 0 90px rgba(216,182,106,.035);
+  animation: rotate 80s linear infinite;
+}
+
+.ornament:before,.ornament:after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed rgba(216,182,106,.16);
+  transform: rotate(45deg);
+}
+
+.ornament:after {
+  transform: rotate(0);
+  inset: 23%;
+  border-style: solid;
+}
+
+.hero-inner {
+  max-width: 900px;
+  position: relative;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font: 700 clamp(54px,10vw,112px)/1.08 Amiri,serif;
+  margin: 0;
+  color: var(--gold2);
+  text-shadow: 0 0 35px rgba(216,182,106,.18);
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--white);
+  font-size: .46em;
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-top: 18px;
+}
+
+.hero p {
+  max-width: 660px;
+  margin: 32px auto 0;
+  color: #c5c1b8;
+  font-size: clamp(15px,2vw,18px);
+  line-height: 2.1;
+}
+
+.actions {
+  display: flex;
+  gap: 13px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+.scrollhint {
+  position: absolute;
+  bottom: 25px;
+  color: #8f897c;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.scrollhint:after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 35px;
+  background: var(--gold);
+  margin: 12px auto 0;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .25;
+    transform: scaleY(.5);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 92svh;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 60px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+}

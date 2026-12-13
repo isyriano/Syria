@@ -1,0 +1,51 @@
+/* ============================================================
+   effects/cursor-halo.css — Cursor halo (mouse only).
+   ============================================================ */
+
+/* cursor halo (mouse only) */
+
+.halo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 89;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s;
+  will-change: transform;
+}
+
+.halo.on {
+  opacity: 1;
+}
+
+.halo i {
+  position: absolute;
+  left: -17px;
+  top: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(242,223,170,.45);
+  transition: transform .5s cubic-bezier(.2,1.2,.3,1),background .4s,border-color .4s;
+}
+
+.halo b {
+  position: absolute;
+  left: -130px;
+  top: -130px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(242,223,170,.07),transparent 65%);
+}
+
+.halo.hot i {
+  transform: scale(1.7);
+  background: rgba(216,182,106,.07);
+  border-color: rgba(242,223,170,.8);
+}
+
+.halo.down i {
+  transform: scale(.75);
+}

@@ -1,0 +1,40 @@
+/* ============================================================
+   sections/contact.css — Contact section.
+   ============================================================ */
+
+.contact {
+  background: radial-gradient(ellipse at center,rgba(216,182,106,.09),transparent 60%);
+  text-align: center;
+}
+
+.contact-box {
+  max-width: 760px;
+  margin: auto;
+  border: 1px solid var(--line);
+  padding: clamp(28px,6vw,65px);
+  background: rgba(10,12,14,.62);
+  position: relative;
+}
+
+.contact-box h2 {
+  font: 700 clamp(36px,5vw,55px) Amiri;
+  color: var(--gold2);
+  margin: 0 0 12px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  line-height: 2;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.contact-links a {
+  min-width: 145px;
+}

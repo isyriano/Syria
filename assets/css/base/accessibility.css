@@ -1,0 +1,14 @@
+/* ============================================================
+   base/accessibility.css — Touch highlight reset and keyboard focus ring.
+   ============================================================ */
+
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep a clear focus indicator for keyboard navigation */
+
+:focus-visible {
+  outline: 2px solid #d8c58b;
+  outline-offset: 4px;
+}

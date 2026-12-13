@@ -1,0 +1,25 @@
+/* ============================================================
+   effects/scroll-progress.css — Thin gold scroll-progress bar.
+   ============================================================ */
+
+/* scroll progress */
+
+.progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  transform-origin: right;
+  transform: scaleX(0);
+  background: linear-gradient(270deg,rgba(216,182,106,.15),#d8b66a 55%,#fff3c9);
+  box-shadow: 0 0 12px rgba(242,223,170,.65);
+  will-change: transform;
+}

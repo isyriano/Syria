@@ -1,0 +1,164 @@
+/* ============================================================
+   sections/about.css — "من أنا" section including the animated book seal.
+   ============================================================ */
+
+.about {
+  background: linear-gradient(180deg,transparent,rgba(255,255,255,.018),transparent);
+}
+
+.about-wrap {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.seal {
+  aspect-ratio: 1;
+  max-width: 310px;
+  margin: auto;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: radial-gradient(circle,rgba(216,182,106,.12),transparent 65%);
+  box-shadow: 0 0 70px rgba(216,182,106,.08);
+}
+
+.seal:before {
+  content: "د";
+  font: 700 170px Amiri;
+  color: var(--gold2);
+  text-shadow: 0 0 40px rgba(216,182,106,.2);
+}
+
+.seal:after {
+  content: "المعرفة • الإبداع • التطبيق";
+  position: absolute;
+  bottom: 22px;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.about-copy h3 {
+  font: 700 35px Amiri;
+  color: var(--gold2);
+  margin: 0 0 18px;
+}
+
+.about-copy p {
+  color: #c3c0b7;
+  line-height: 2.15;
+  margin: 0 0 14px;
+}
+
+.quote {
+  border-right: 2px solid var(--gold);
+  padding: 12px 18px;
+  color: var(--gold2);
+  font-family: Amiri;
+  font-size: 22px;
+  margin-top: 25px;
+}
+
+@media (max-width: 760px) {
+  .about-wrap {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .seal {
+    max-width: 210px;
+  }
+
+  .seal:before {
+    font-size: 120px;
+  }
+}
+
+/* seal: orbiting light + click easter egg */
+
+.seal {
+  cursor: pointer;
+}
+
+.seal-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(from 0deg,transparent 0 62%,rgba(242,223,170,.9) 80%,transparent 92%);
+  -webkit-mask: radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  animation: rotate 7s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(242,223,170,.5));
+}
+
+.seal {
+  width: 100%;
+}
+
+.seal:before {
+  content: none;
+}
+
+.seal-book {
+  width: 68%;
+  height: 68%;
+  transform: translateY(-6%);
+  overflow: visible;
+  filter: drop-shadow(0 0 16px rgba(216,182,106,.28));
+  animation: bkfloat 6s ease-in-out infinite;
+}
+
+.bk-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bktw 3.4s ease-in-out infinite;
+}
+
+.bk-star.s2 {
+  animation-delay: -1.1s;
+}
+
+.bk-star.s3 {
+  animation-delay: -2.2s;
+}
+
+.bk-glow {
+  animation: bkglow 4s ease-in-out infinite;
+  transform-origin: 100px 44px;
+}
+
+@keyframes bkfloat {
+  50% {
+    transform: translateY(-9%);
+  }
+}
+
+@keyframes bktw {
+  0%,100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(.72) rotate(20deg);
+    opacity: .7;
+  }
+}
+
+@keyframes bkglow {
+  50% {
+    opacity: .55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-book,.bk-star,.bk-glow {
+    animation: none;
+  }
+}
