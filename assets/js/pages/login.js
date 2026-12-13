@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const URL="https://rhpgcwwinldxgqbwwvhd.supabase.co",KEY="sb_publishable_xY2bIW87F-nme9MJ7qR2fw_Q_chu122",db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+const SUPABASE_URL="https://rhpgcwwinldxgqbwwvhd.supabase.co",KEY="sb_publishable_xY2bIW87F-nme9MJ7qR2fw_Q_chu122",db=window.supabase.createClient(SUPABASE_URL,KEY),$=id=>document.getElementById(id);
 let mode="login",busy=false;
 const note=m=>{const n=$("notice");n.textContent=m;n.classList.add("show");clearTimeout(note.t);note.t=setTimeout(()=>n.classList.remove("show"),5000)};
 const withTimeout=(promise,ms=18000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("انتهت مهلة الاتصال. تحقق من الإنترنت وحاول مجدداً.")),ms))]);
