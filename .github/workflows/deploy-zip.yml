@@ -1,0 +1,46 @@
+
+name: Install Syriano ZIP
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'syriano-learning-members-admin.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract project
+        run: |
+          set -e
+          unzip -q syriano-learning-members-admin.zip -d "$RUNNER_TEMP/extracted"
+          test -d "$RUNNER_TEMP/extracted/syriano"
+
+      - name: Replace project files
+        run: |
+          rsync -a --delete \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='/syriano-learning-members-admin.zip' \
+            "$RUNNER_TEMP/extracted/syriano/" ./
+
+          rm -f syriano-learning-members-admin.zip
+
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Install Syriano Learning update"
+          git push
