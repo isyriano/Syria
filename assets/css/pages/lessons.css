@@ -406,3 +406,23 @@
 .member-row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:0 0 auto}
 .member-row-actions .btn{white-space:nowrap}
 @media(max-width:600px){.member-row-actions{width:100%;margin-inline-start:63px}.member-row-actions .btn{margin-inline-start:0}}
+
+/* SYRIANO social/profile additions */
+.lesson-social{margin:28px 0;padding:18px;display:grid;gap:12px}
+.lesson-social-actions{display:flex;gap:9px;flex-wrap:wrap}
+.lesson-social-actions .btn.active{border-color:#dce4ef;background:rgba(207,218,232,.14);color:#fff}
+.profile-name-editor textarea,.profile-name-editor select{width:100%;border:1px solid #cbd2dc33;background:#090d0f;color:var(--white);border-radius:10px;padding:13px 14px;font:inherit;outline:none}
+.profile-name-editor textarea:focus,.profile-name-editor select:focus{border-color:#cbd2dc;box-shadow:0 0 0 3px #cbd2dc14}
+.profile-name-editor label{display:grid;gap:8px;color:#d2d9e3;font-size:13px}
+/* Member welcome card refresh */
+.member-bar{display:grid!important;gap:18px!important;padding:clamp(18px,3vw,28px)!important;background:linear-gradient(135deg,rgba(36,43,54,.88),rgba(17,21,28,.92))!important;border:1px solid rgba(207,216,228,.22)!important;border-radius:20px!important}
+.member-welcome-main{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.member-profile{align-items:center;gap:16px}
+.member-profile .profile-avatar{width:76px;height:76px;flex:0 0 76px}
+.member-welcome-copy{max-width:560px;line-height:1.9!important}
+.member-card-actions{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(207,216,228,.14);padding-top:15px}
+.member-card-actions .btn{min-width:145px;text-align:center}
+.public-profile-actions{display:flex;gap:10px;margin:12px 0 24px}
+.comment-member-name{color:#c5a0ff!important}.comment-admin-name,.comment-owner-name{color:#76a9ff!important}
+.global-profile-link[hidden]{display:none!important}
+@media(max-width:600px){.member-profile .profile-avatar{width:62px;height:62px;flex-basis:62px}.member-card-actions .btn{flex:1;min-width:0}}

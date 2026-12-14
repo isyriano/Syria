@@ -5,6 +5,7 @@ const avatarFallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<sv
 const note=m=>{const n=$("notice");if(!n)return;n.textContent=m;n.classList.add("show");clearTimeout(note.t);note.t=setTimeout(()=>n.classList.remove("show"),4500)};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const withTimeout=(promise,ms=16000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("انتهت مهلة الاتصال. تحقق من الإنترنت ثم أعد المحاولة.")),ms))]);
+async function setMemberAvatar(path){const img=$("memberAvatar");img.onerror=()=>{img.onerror=null;img.src=avatarFallback;};img.src=avatarFallback;if(!path)return;try{const {data,error}=await withTimeout(db.storage.from("profile-avatars").createSignedUrl(path,3600),12000);if(!error&&data?.signedUrl)img.src=data.signedUrl;}catch(_){img.src=avatarFallback;}}
 function setLoading(message="جارٍ تحميل الدروس..."){$("lessonGrid").innerHTML=`<div class="empty-state" role="status">${message}</div>`;}
 function showLoadError(message){$("lessonGrid").innerHTML=`<div class="empty-state load-error"><p>${esc(message)}</p><button class="btn small" id="retryLessons" type="button">إعادة المحاولة</button></div>`;$("retryLessons")?.addEventListener("click",()=>load());}
 async function refresh(session){
@@ -13,12 +14,18 @@ async function refresh(session){
  $("guestWelcome").classList.add("hidden");$("memberPanel").classList.remove("hidden");$("topGreeting").textContent="جارٍ التحقق من الحساب...";$("topAuthLink").classList.add("hidden");$("topSignOut").classList.remove("hidden");$("memberName").textContent="...";$("memberAvatar").src=avatarFallback;$("rolePill").textContent="عضو";$("adminEntry").classList.add("hidden");setLoading();
  try{
   let result=await withTimeout(db.from("profiles").select("display_name,role,avatar_path").eq("id",user.id).maybeSingle());
-  if(result.error&&/avatar_path|column/i.test(result.error.message||"")){result=await withTimeout(db.from("profiles").select("display_name,role").eq("id",user.id).maybeSingle());}
+  if(result.error&&/avatar_path|column/i.test(result.error.message||"")){result=await withTimeout(db.from("profiles").select("display_name,role,avatar_path").eq("id",user.id).maybeSingle());}
   if(current!==generation)return;
   if(result.error){note("تعذّر تحميل بيانات الملف الشخصي؛ سيتم عرض الدروس المنشورة فقط.");profile={display_name:user.user_metadata?.display_name||"",role:"user"};}
   else profile=result.data||{display_name:user.user_metadata?.display_name||"",role:"user"};
   const name=profile.display_name||user.email?.split("@")[0]||"متعلّم";
-  $("memberName").textContent=name;$("topGreeting").textContent="أهلاً، "+name;$("memberAvatar").src=avatarFallback;if(profile.avatar_path){try{const av=await withTimeout(db.storage.from("profile-avatars").createSignedUrl(profile.avatar_path,3600),10000);if(!av.error&&av.data?.signedUrl)$("memberAvatar").src=av.data.signedUrl;}catch(_){}}$("rolePill").textContent=profile.role==="owner"?"المالك":profile.role==="admin"?"الأدمن":"طالب";$("adminEntry").classList.toggle("hidden",!(profile.role==="admin"||profile.role==="owner"));
+  const memberName=$("memberName");memberName.style.removeProperty("color");memberName.style.removeProperty("font-family");
+  if($("publicProfileLink"))$("publicProfileLink").href="public-profile.html?id="+encodeURIComponent(user.id);
+  $("memberName").textContent=name;$("topGreeting").textContent="أهلاً، "+name;
+  await setMemberAvatar(profile.avatar_path);
+  $("rolePill").textContent=profile.role==="owner"?"المالك":profile.role==="admin"?"الأدمن":"طالب";
+  $("adminEntry").classList.toggle("hidden",!(profile.role==="admin"||profile.role==="owner"));
+  if(!window.__syrianoProfileLive){window.__syrianoProfileLive=true;db.channel("my-profile-live-"+user.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"profiles",filter:"id=eq."+user.id},async payload=>{const n=payload.new||{};profile={...profile,...n};const nm=profile.display_name||"متعلّم";$("memberName").textContent=nm;$("topGreeting").textContent="أهلاً، "+nm;if(n.avatar_path!==undefined)await setMemberAvatar(n.avatar_path);}).subscribe();}
   await load(current);
  }catch(err){if(current!==generation)return;loading=false;showLoadError("تعذّر تجهيز مكتبة الدروس: "+err.message);}
 }
