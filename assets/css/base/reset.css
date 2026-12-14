@@ -15,7 +15,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--white);
-  font-family: "IBM Plex Sans Arabic",sans-serif;
+  font-family: "Noto Sans Arabic",sans-serif;
   overflow-x: hidden;
 }
 

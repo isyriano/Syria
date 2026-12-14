@@ -28,8 +28,6 @@
 
 /* components */
 @import url("components/buttons.css");
-@import url("components/audio-control.css");
-@import url("components/sound-toggle.css");
 @import url("components/icon-morph.css");
 @import url("components/modal.css");
 @import url("components/toast.css");

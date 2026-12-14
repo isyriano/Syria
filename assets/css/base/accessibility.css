@@ -9,6 +9,6 @@ button, a, [role="button"] {
 /* Keep a clear focus indicator for keyboard navigation */
 
 :focus-visible {
-  outline: 2px solid #d8c58b;
+  outline: 2px solid #d7dee8;
   outline-offset: 4px;
 }

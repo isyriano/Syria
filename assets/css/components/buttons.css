@@ -13,12 +13,12 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: rgba(216,182,106,.045);
+  background: rgba(203,210,220,.045);
   cursor: pointer;
 }
 
 .btn.primary {
-  background: linear-gradient(120deg,#b58a3d,#f0d99c);
+  background: linear-gradient(120deg,#aeb7c3,#e7ebf1);
   color: #17130a;
   border: 0;
   font-weight: 700;
@@ -26,7 +26,7 @@
 
 .btn:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 35px rgba(216,182,106,.17);
+  box-shadow: 0 12px 35px rgba(203,210,220,.17);
 }
 
 .btn {
@@ -58,7 +58,7 @@
   position: absolute;
   inset: -1px;
   pointer-events: none;
-  background: linear-gradient(255deg,transparent 40%,rgba(255,246,215,.36) 50%,transparent 60%);
+  background: linear-gradient(255deg,transparent 40%,rgba(238,243,250,.36) 50%,transparent 60%);
   transform: translateX(140%);
 }
 

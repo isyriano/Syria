@@ -1,7 +1,7 @@
 (()=>{"use strict";
 const SUPABASE_URL="https://rhpgcwwinldxgqbwwvhd.supabase.co",KEY="sb_publishable_xY2bIW87F-nme9MJ7qR2fw_Q_chu122",BUCKET="profile-avatars",db=window.supabase.createClient(SUPABASE_URL,KEY),$=id=>document.getElementById(id);
 let user=null,avatarPath=null,previewUrl=null,busy=false,nameBusy=false;
-const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#171b1c"/><circle cx="50" cy="37" r="18" fill="#d8b66a" opacity=".8"/><path d="M17 91c3-22 16-33 33-33s30 11 33 33" fill="#d8b66a" opacity=".8"/></svg>');
+const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#202630"/><circle cx="50" cy="37" r="18" fill="#cbd2dc" opacity=".78"/><path d="M17 91c3-22 16-33 33-33s30 11 33 33" fill="#cbd2dc" opacity=".78"/></svg>');
 const note=m=>{const n=$("profileNotice");n.textContent=m;n.classList.add("show");clearTimeout(note.t);note.t=setTimeout(()=>n.classList.remove("show"),5000)};
 const wait=p=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("انتهت مهلة الاتصال. حاول مجدداً.")),18000))]);
 async function show(path){avatarPath=path||null;if(previewUrl){window.URL.revokeObjectURL(previewUrl);previewUrl=null;}if(!path){$("avatarPreview").src=fallback;return;}const {data,error}=await wait(db.storage.from(BUCKET).createSignedUrl(path,3600));$("avatarPreview").src=!error&&data?.signedUrl?data.signedUrl:fallback;}

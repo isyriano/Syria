@@ -2,14 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b0d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#090a0c">
 <meta name="description" content="مكتبة ديار للتعليم الرقمي — خدمات رقمية وتعليم تقني بأسلوب مبسط وتطبيقي.">
 <title>مكتبة ديار للتعليم الرقمي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css"><link rel="stylesheet" href="assets/css/obsidian-preview.css">
 <!-- Scripts: classic (non-module) files so the site also works by double-clicking index.html.
      ORDER MATTERS — each file may use things defined by the ones above it. -->
 <script src="assets/js/config/contact.js" defer></script>
@@ -21,7 +21,7 @@
 <script src="assets/js/components/icon-morph.js" defer></script>
 <script src="assets/js/effects/spotlight.js" defer></script>
 <script src="assets/js/features/navigation.js" defer></script>
-<script src="assets/js/features/audio.js" defer></script>
+
 <script src="assets/js/features/modal.js" defer></script>
 <script src="assets/js/features/keyboard.js" defer></script>
 <script src="assets/js/features/contact-links.js" defer></script>
@@ -29,7 +29,8 @@
 <script src="assets/js/features/services-sort.js" defer></script>
 <script src="assets/js/components/toast.js" defer></script>
 <script src="assets/js/features/reveal.js" defer></script>
-</head>
+<link rel="stylesheet" href="assets/css/obsidian-refined.css">
+<link rel="stylesheet" href="assets/css/global-navigation.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/features/global-navigation.js" defer></script></head>
 <body>
 <canvas id="weather"></canvas><div class="grain"></div><canvas id="fx"></canvas><div class="progress"><i></i></div>
 <div class="site">
@@ -38,13 +39,13 @@
     <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="logoGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#fff3c9"/>
-          <stop offset="0.5" stop-color="#d8b66a"/>
-          <stop offset="1" stop-color="#8f6d2f"/>
+          <stop offset="0" stop-color="#f7f9fc"/>
+          <stop offset="0.5" stop-color="#cbd2dc"/>
+          <stop offset="1" stop-color="#8993a2"/>
         </linearGradient>
         <radialGradient id="logoGlow" cx="32" cy="18" r="18" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#fff8dc" stop-opacity="0.75"/>
-          <stop offset="1" stop-color="#d8b66a" stop-opacity="0"/>
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
+          <stop offset="1" stop-color="#cbd2dc" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <!-- الإطار الذهبي الدائري -->
@@ -73,7 +74,7 @@
 </header>
 <main>
 <section class="hero" id="home"><div class="ornament"></div><div class="hero-inner reveal visible"><div class="eyebrow">معرفة • تقنية • إبداع</div><h1>مكتبة ديار<span>نحو فهمٍ أعمق لعالمٍ رقمي</span></h1><p>أؤمن أن التقنية ليست حكراً على الخبراء؛ فكل فكرة معقدة يمكن تبسيطها، وكل مهارة يمكن اكتسابها عندما نتعلمها بالطريقة الصحيحة — بالفهم، والمتعة، والتطبيق.</p><div class="actions"><a class="btn primary" href="#services">اكتشف الخدمات <span>↙</span></a><a class="btn" href="#about">تعرّف عليّ</a><a class="btn learning-cta" href="pages/lessons.html">ابدأ التعلّم <span>✧</span></a></div></div><div class="scrollhint">اكتشف المزيد</div></section>
-<section class="about" id="about"><div class="section-head reveal"><div class="kicker">01 — نبذة شخصية</div><h2>من أنا؟</h2><p>شغفٌ بالتقنية، وإيمانٌ بأن المعرفة تصبح أجمل حين نشاركها.</p></div><div class="about-wrap"><div class="seal reveal"><svg class="seal-book" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c9"/><stop offset=".5" stop-color="#d8b66a"/><stop offset="1" stop-color="#8f6d2f"/></linearGradient><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2dfaa" stop-opacity=".24"/><stop offset="1" stop-color="#d8b66a" stop-opacity=".04"/></linearGradient><radialGradient id="gs"><stop offset="0" stop-color="#fff8dc"/><stop offset=".35" stop-color="#f2dfaa" stop-opacity=".5"/><stop offset="1" stop-color="#d8b66a" stop-opacity="0"/></radialGradient></defs><circle class="bk-glow" cx="100" cy="44" r="40" fill="url(#gs)"/><path d="M12 152C48 144 82 148 100 164C118 148 152 144 188 152L188 143C152 135 118 139 100 155C82 139 48 135 12 143Z" fill="url(#gk)" opacity=".92"/><path d="M100 150C82 136 52 132 24 138L24 70C52 64 82 68 100 82Z" fill="url(#gp)" stroke="url(#gk)" stroke-width="2" stroke-linejoin="round"/><path d="M100 150C118 136 148 132 176 138L176 70C148 64 118 68 100 82Z" fill="url(#gp)" stroke="url(#gk)" stroke-width="2" stroke-linejoin="round"/><path d="M31 145C56 139 84 143 100 157M169 145C144 139 116 143 100 157" fill="none" stroke="url(#gk)" stroke-width="1.2" opacity=".55"/><path d="M100 82V152" stroke="url(#gk)" stroke-width="2"/><g class="bk-lines" fill="none" stroke="url(#gk)" stroke-width="1.6" stroke-linecap="round" opacity=".85"><path d="M168 86 C150 82 130 84 116 94" /><path d="M168 99 C150 95 134.8 97 120.8 107" /><path d="M168 112 C150 108 131.8 110 117.80000000000001 120" /><path d="M168 125 C150 121 148.0 123 134.0 133" /><path d="M32 86 C50 82 70 84 84 94" /><path d="M32 99 C50 95 65.2 97 79.2 107" /><path d="M32 112 C50 108 68.19999999999999 110 82.19999999999999 120" /><path d="M32 125 C50 121 52.0 123 66.0 133" /></g><g fill="url(#gk)"><circle cx="32" cy="86" r="2.6"/><circle cx="32" cy="112" r="2.6"/><circle cx="85" cy="96" r="2.2"/><circle cx="85" cy="122" r="2.2"/></g><path class="bk-star" d="M100 18Q100 44 126 44Q100 44 100 70Q100 44 74 44Q100 44 100 18Z" fill="url(#gk)"/><path class="bk-star s2" d="M150 34Q150 42 158 42Q150 42 150 50Q150 42 142 42Q150 42 150 34Z" fill="#f2dfaa"/><path class="bk-star s3" d="M54 40Q54 47 61 47Q54 47 54 54Q54 47 47 47Q54 47 54 40Z" fill="#f2dfaa"/></svg></div><div class="about-copy reveal"><h3>مرحباً، أنا ديار</h3><p>مهتم بعالم التكنولوجيا والأجهزة الرقمية، وأحب تفكيك الأفكار المعقدة وإعادة شرحها بلغة بسيطة وواضحة. هدفي أن أساعدك على فهم ما تستخدمه يومياً، لا أن تحفظ خطوات دون أن تعرف لماذا تعمل.</p><p>أقدّم خدمات تعليمية وإبداعية تجمع بين الشرح الهادئ، والأمثلة الواقعية، والتجربة العملية؛ لأنني أؤمن أن أفضل طريقة للتعلم هي أن تفهم، ثم تجرّب بنفسك.</p><div class="quote">«حين تفهم كيف يعمل الشيء، تصبح قادراً على صنع شيءٍ أعظم.»</div></div></div></section>
+<section class="about" id="about"><div class="section-head reveal"><div class="kicker">01 — نبذة شخصية</div><h2>من أنا؟</h2><p>شغفٌ بالتقنية، وإيمانٌ بأن المعرفة تصبح أجمل حين نشاركها.</p></div><div class="about-wrap"><div class="seal reveal"><svg class="seal-book" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".5" stop-color="#cbd2dc"/><stop offset="1" stop-color="#8993a2"/></linearGradient><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5" stop-opacity=".24"/><stop offset="1" stop-color="#cbd2dc" stop-opacity=".04"/></linearGradient><radialGradient id="gs"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#eef1f5" stop-opacity=".5"/><stop offset="1" stop-color="#cbd2dc" stop-opacity="0"/></radialGradient></defs><circle class="bk-glow" cx="100" cy="44" r="40" fill="url(#gs)"/><path d="M12 152C48 144 82 148 100 164C118 148 152 144 188 152L188 143C152 135 118 139 100 155C82 139 48 135 12 143Z" fill="url(#gk)" opacity=".92"/><path d="M100 150C82 136 52 132 24 138L24 70C52 64 82 68 100 82Z" fill="url(#gp)" stroke="url(#gk)" stroke-width="2" stroke-linejoin="round"/><path d="M100 150C118 136 148 132 176 138L176 70C148 64 118 68 100 82Z" fill="url(#gp)" stroke="url(#gk)" stroke-width="2" stroke-linejoin="round"/><path d="M31 145C56 139 84 143 100 157M169 145C144 139 116 143 100 157" fill="none" stroke="url(#gk)" stroke-width="1.2" opacity=".55"/><path d="M100 82V152" stroke="url(#gk)" stroke-width="2"/><g class="bk-lines" fill="none" stroke="url(#gk)" stroke-width="1.6" stroke-linecap="round" opacity=".85"><path d="M168 86 C150 82 130 84 116 94" /><path d="M168 99 C150 95 134.8 97 120.8 107" /><path d="M168 112 C150 108 131.8 110 117.80000000000001 120" /><path d="M168 125 C150 121 148.0 123 134.0 133" /><path d="M32 86 C50 82 70 84 84 94" /><path d="M32 99 C50 95 65.2 97 79.2 107" /><path d="M32 112 C50 108 68.19999999999999 110 82.19999999999999 120" /><path d="M32 125 C50 121 52.0 123 66.0 133" /></g><g fill="url(#gk)"><circle cx="32" cy="86" r="2.6"/><circle cx="32" cy="112" r="2.6"/><circle cx="85" cy="96" r="2.2"/><circle cx="85" cy="122" r="2.2"/></g><path class="bk-star" d="M100 18Q100 44 126 44Q100 44 100 70Q100 44 74 44Q100 44 100 18Z" fill="url(#gk)"/><path class="bk-star s2" d="M150 34Q150 42 158 42Q150 42 150 50Q150 42 142 42Q150 42 150 34Z" fill="#eef1f5"/><path class="bk-star s3" d="M54 40Q54 47 61 47Q54 47 54 54Q54 47 47 47Q54 47 54 40Z" fill="#eef1f5"/></svg></div><div class="about-copy reveal"><h3>مرحباً، أنا ديار</h3><p>مهتم بعالم التكنولوجيا والأجهزة الرقمية، وأحب تفكيك الأفكار المعقدة وإعادة شرحها بلغة بسيطة وواضحة. هدفي أن أساعدك على فهم ما تستخدمه يومياً، لا أن تحفظ خطوات دون أن تعرف لماذا تعمل.</p><p>أقدّم خدمات تعليمية وإبداعية تجمع بين الشرح الهادئ، والأمثلة الواقعية، والتجربة العملية؛ لأنني أؤمن أن أفضل طريقة للتعلم هي أن تفهم، ثم تجرّب بنفسك.</p><div class="quote">«حين تفهم كيف يعمل الشيء، تصبح قادراً على صنع شيءٍ أعظم.»</div></div></div></section>
 <section class="services" id="services"><div class="section-head reveal"><div class="kicker">02 — ماذا أقدّم؟</div><h2>خدماتي الرقمية</h2><p>مسارات تعليمية وخدمات إبداعية صُممت لتناسب المبتدئ، وتأخذ بيده خطوةً نحو الاحتراف.</p></div><div class="service-grid">
 <article class="service reveal" data-title="محو الأمية الإلكترونية" data-desc="تعلم استخدام الأجهزة والخدمات الرقمية بثقة: التعامل مع الملفات، التطبيقات، الإعدادات، الأمان الرقمي، وحل المشكلات اليومية بأسلوب عملي مناسب للمبتدئين."><div class="num">01 / DIGITAL BASICS</div><div class="service-icon">⌘</div><h3>محو الأمية الإلكترونية</h3><p>اكتساب المهارات الرقمية الأساسية واستخدام التقنية بثقة واستقلالية.</p><span class="more">اكتشف التفاصيل ←</span></article>
 <article class="service reveal" data-title="كيف تعمل الأجهزة؟" data-desc="رحلة تعليمية من المبادئ الأولى إلى فهم مكونات الهواتف والحواسيب، ووظائف المعالج والذاكرة واللوحة الأم والطاقة، ثم مدخل مبسط إلى الهندسة الإلكترونية."><div class="num">02 / ELECTRONICS</div><div class="service-icon">⌁</div><h3>كيف تعمل الأجهزة؟</h3><p>من أساسيات الهاتف والحاسوب إلى مبادئ الهندسة الإلكترونية.</p><span class="more">اكتشف التفاصيل ←</span></article>
@@ -86,6 +87,6 @@
 <section class="contact" id="contact"><div class="contact-box reveal"><div class="kicker">04 — لنبدأ معاً</div><h2>لديك فكرة أو سؤال؟</h2><p>سواء كنت ترغب في تعلم مهارة جديدة، أو تحتاج إلى خدمة إبداعية، يسعدني أن أسمع منك.</p><div class="contact-links"><a class="btn primary contact-placeholder" href="#" data-channel="WhatsApp">واتساب ↗</a><a class="btn contact-placeholder" href="#" data-channel="Telegram">تلغرام ↗</a><a class="btn contact-placeholder" href="#" data-channel="Email">البريد الإلكتروني ↗</a></div></div></section>
 </main><footer class="footer">© <span id="year"></span> مكتبة ديار — المعرفة تبدأ من هنا</footer>
 </div>
-<audio id="bgAudio" loop preload="auto"><source src="assets/audio/background-audio.m4a" type="audio/mp4"></audio><button class="audio-control" id="audioToggle"><span class="audio-dot"></span><span id="audioLabel">تشغيل الأجواء الصوتية</span> ♪</button><button class="fx-control" id="fxToggle" type="button" aria-label="المؤثرات الصوتية" aria-pressed="true"><span>◆</span></button>
+
 <div class="modal" id="modal"><div class="modal-card"><button class="close" id="close">×</button><h3 id="modalTitle"></h3><p id="modalDesc"></p><button class="btn primary" id="modalOk">حسناً</button></div></div>
 </body></html>

@@ -11,11 +11,11 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#6f5a2e,#b99650);
+  background: linear-gradient(#687383,#aab4c2);
   border-radius: 8px;
 }
 
 ::selection {
-  background: rgba(216,182,106,.32);
+  background: rgba(203,210,220,.32);
   color: #fff8e1;
 }

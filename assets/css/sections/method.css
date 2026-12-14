@@ -24,11 +24,11 @@
   border-radius: 50%;
   margin: 0 auto 20px;
   color: var(--gold2);
-  font: 24px Amiri;
+  font: 24px "Noto Sans Arabic";
 }
 
 .method-item h3 {
-  font: 24px Amiri;
+  font: 24px "Noto Sans Arabic";
   color: var(--gold2);
   margin: 0 0 8px;
 }

@@ -3,7 +3,7 @@
    ============================================================ */
 
 .contact {
-  background: radial-gradient(ellipse at center,rgba(216,182,106,.09),transparent 60%);
+  background: radial-gradient(ellipse at center,rgba(203,210,220,.09),transparent 60%);
   text-align: center;
 }
 
@@ -17,7 +17,7 @@
 }
 
 .contact-box h2 {
-  font: 700 clamp(36px,5vw,55px) Amiri;
+  font: 700 clamp(36px,5vw,55px) "Noto Sans Arabic";
   color: var(--gold2);
   margin: 0 0 12px;
 }

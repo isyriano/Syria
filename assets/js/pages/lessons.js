@@ -1,7 +1,7 @@
 (()=>{"use strict";
 const URL="https://rhpgcwwinldxgqbwwvhd.supabase.co",KEY="sb_publishable_xY2bIW87F-nme9MJ7qR2fw_Q_chu122",db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
 let user=null,profile=null,lessons=[],generation=0,loading=false,sortOrder="newest";
-const avatarFallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#171b1c"/><circle cx="50" cy="37" r="18" fill="#d8b66a"/><path d="M17 91c3-22 16-33 33-33s30 11 33 33" fill="#d8b66a"/></svg>');
+const avatarFallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#202630"/><circle cx="50" cy="37" r="18" fill="#cbd2dc"/><path d="M17 91c3-22 16-33 33-33s30 11 33 33" fill="#cbd2dc"/></svg>');
 const note=m=>{const n=$("notice");if(!n)return;n.textContent=m;n.classList.add("show");clearTimeout(note.t);note.t=setTimeout(()=>n.classList.remove("show"),4500)};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const withTimeout=(promise,ms=16000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("انتهت مهلة الاتصال. تحقق من الإنترنت ثم أعد المحاولة.")),ms))]);
@@ -18,7 +18,7 @@ async function refresh(session){
   if(result.error){note("تعذّر تحميل بيانات الملف الشخصي؛ سيتم عرض الدروس المنشورة فقط.");profile={display_name:user.user_metadata?.display_name||"",role:"user"};}
   else profile=result.data||{display_name:user.user_metadata?.display_name||"",role:"user"};
   const name=profile.display_name||user.email?.split("@")[0]||"متعلّم";
-  $("memberName").textContent=name;$("topGreeting").textContent="أهلاً، "+name;$("memberAvatar").src=avatarFallback;if(profile.avatar_path){try{const av=await withTimeout(db.storage.from("profile-avatars").createSignedUrl(profile.avatar_path,3600),10000);if(!av.error&&av.data?.signedUrl)$("memberAvatar").src=av.data.signedUrl;}catch(_){}}$("rolePill").textContent=profile.role==="admin"?"الأدمن":"طالب";$("adminEntry").classList.toggle("hidden",profile.role!=="admin");
+  $("memberName").textContent=name;$("topGreeting").textContent="أهلاً، "+name;$("memberAvatar").src=avatarFallback;if(profile.avatar_path){try{const av=await withTimeout(db.storage.from("profile-avatars").createSignedUrl(profile.avatar_path,3600),10000);if(!av.error&&av.data?.signedUrl)$("memberAvatar").src=av.data.signedUrl;}catch(_){}}$("rolePill").textContent=profile.role==="owner"?"المالك":profile.role==="admin"?"الأدمن":"طالب";$("adminEntry").classList.toggle("hidden",!(profile.role==="admin"||profile.role==="owner"));
   await load(current);
  }catch(err){if(current!==generation)return;loading=false;showLoadError("تعذّر تجهيز مكتبة الدروس: "+err.message);}
 }
@@ -27,7 +27,7 @@ async function load(expected=generation){
  if(!user){return;}if(loading&&expected===generation)setLoading();else setLoading();
  try{
   let q=db.from("lessons").select("id,title,slug,description,status,created_at,published_at,updated_at,cover_image").order("created_at",{ascending:false});
-  if(profile?.role!=="admin")q=q.eq("status","published");
+  if(!(profile?.role==="admin"||profile?.role==="owner"))q=q.eq("status","published");
   const {data,error}=await withTimeout(q);
   if(expected!==generation)return;
   if(error)throw error;

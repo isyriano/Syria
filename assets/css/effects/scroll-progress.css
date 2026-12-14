@@ -19,7 +19,7 @@
   height: 100%;
   transform-origin: right;
   transform: scaleX(0);
-  background: linear-gradient(270deg,rgba(216,182,106,.15),#d8b66a 55%,#fff3c9);
-  box-shadow: 0 0 12px rgba(242,223,170,.65);
+  background: linear-gradient(270deg,rgba(203,210,220,.15),#cbd2dc 55%,#f7f9fc);
+  box-shadow: 0 0 12px rgba(210,220,234,.65);
   will-change: transform;
 }

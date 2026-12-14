@@ -5,9 +5,9 @@
 :root {
   --bg: #090b0d;
   --panel: #111518;
-  --gold: #d8b66a;
-  --gold2: #f2dfaa;
+  --gold: #cbd2dc;
+  --gold2: #eef1f5;
   --white: #f4f0e7;
   --muted: #a9a69d;
-  --line: rgba(216,182,106,.2);
+  --line: rgba(203,210,220,.2);
 }

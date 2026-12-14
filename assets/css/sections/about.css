@@ -24,15 +24,15 @@
   display: grid;
   place-items: center;
   position: relative;
-  background: radial-gradient(circle,rgba(216,182,106,.12),transparent 65%);
-  box-shadow: 0 0 70px rgba(216,182,106,.08);
+  background: radial-gradient(circle,rgba(203,210,220,.12),transparent 65%);
+  box-shadow: 0 0 70px rgba(203,210,220,.08);
 }
 
 .seal:before {
   content: "د";
-  font: 700 170px Amiri;
+  font: 700 170px "Noto Sans Arabic";
   color: var(--gold2);
-  text-shadow: 0 0 40px rgba(216,182,106,.2);
+  text-shadow: 0 0 40px rgba(203,210,220,.2);
 }
 
 .seal:after {
@@ -45,7 +45,7 @@
 }
 
 .about-copy h3 {
-  font: 700 35px Amiri;
+  font: 700 35px "Noto Sans Arabic";
   color: var(--gold2);
   margin: 0 0 18px;
 }
@@ -60,7 +60,7 @@
   border-right: 2px solid var(--gold);
   padding: 12px 18px;
   color: var(--gold2);
-  font-family: Amiri;
+  font-family: "Noto Sans Arabic";
   font-size: 22px;
   margin-top: 25px;
 }
@@ -91,11 +91,11 @@
   inset: -1px;
   border-radius: 50%;
   pointer-events: none;
-  background: conic-gradient(from 0deg,transparent 0 62%,rgba(242,223,170,.9) 80%,transparent 92%);
+  background: conic-gradient(from 0deg,transparent 0 62%,rgba(210,220,234,.9) 80%,transparent 92%);
   -webkit-mask: radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
   mask: radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
   animation: rotate 7s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(242,223,170,.5));
+  filter: drop-shadow(0 0 6px rgba(210,220,234,.5));
 }
 
 .seal {
@@ -111,7 +111,7 @@
   height: 68%;
   transform: translateY(-6%);
   overflow: visible;
-  filter: drop-shadow(0 0 16px rgba(216,182,106,.28));
+  filter: drop-shadow(0 0 16px rgba(203,210,220,.28));
   animation: bkfloat 6s ease-in-out infinite;
 }
 

@@ -34,12 +34,12 @@
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  filter: drop-shadow(0 0 10px rgba(216,182,106,.28));
+  filter: drop-shadow(0 0 10px rgba(203,210,220,.28));
   transition: filter .35s,transform .45s cubic-bezier(.2,1.2,.3,1);
 }
 
 .brand:hover .brand-logo {
-  filter: drop-shadow(0 0 16px rgba(242,223,170,.55));
+  filter: drop-shadow(0 0 16px rgba(210,220,234,.55));
   transform: scale(1.05);
 }
 
@@ -50,7 +50,7 @@
 }
 
 .brand-title {
-  font-family: Amiri,serif;
+  font-family: "Noto Sans Arabic",sans-serif;
   font-size: 23px;
   font-weight: 700;
   color: var(--gold2);

@@ -3,7 +3,7 @@
    ============================================================ */
 
 .services {
-  background: linear-gradient(180deg,rgba(216,182,106,.025),transparent);
+  background: linear-gradient(180deg,rgba(203,210,220,.025),transparent);
 }
 
 .service-grid {
@@ -17,7 +17,7 @@
 .service {
   min-height: 245px;
   padding: 28px 25px;
-  border: 1px solid rgba(216,182,106,.16);
+  border: 1px solid rgba(203,210,220,.16);
   background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   position: relative;
   overflow: hidden;
@@ -31,7 +31,7 @@
   position: absolute;
   width: 170px;
   height: 170px;
-  border: 1px solid rgba(216,182,106,.12);
+  border: 1px solid rgba(203,210,220,.12);
   border-radius: 50%;
   left: -90px;
   bottom: -100px;
@@ -39,9 +39,9 @@
 }
 
 .service:hover {
-  border-color: rgba(242,223,170,.65);
+  border-color: rgba(210,220,234,.65);
   transform: translateY(-7px);
-  background: linear-gradient(145deg,rgba(216,182,106,.12),rgba(255,255,255,.02));
+  background: linear-gradient(145deg,rgba(203,210,220,.12),rgba(255,255,255,.02));
   box-shadow: 0 20px 50px rgba(0,0,0,.25);
 }
 
@@ -62,7 +62,7 @@
 }
 
 .service h3 {
-  font: 700 24px Amiri;
+  font: 700 24px "Noto Sans Arabic";
   margin: 0 0 8px;
   color: #f4e6c4;
 }
@@ -121,7 +121,7 @@
   transition: none!important;
   z-index: 25;
   cursor: grabbing;
-  border-color: rgba(242,223,170,.7);
+  border-color: rgba(210,220,234,.7);
   box-shadow: 0 34px 80px rgba(0,0,0,.55);
 }
 
@@ -149,7 +149,7 @@
 /* drag: stable states (fixes hover-lift fighting the drop animation) */
 
 .service.dragging {
-  box-shadow: 0 40px 90px rgba(0,0,0,.55),0 0 60px rgba(216,182,106,.14);
+  box-shadow: 0 40px 90px rgba(0,0,0,.55),0 0 60px rgba(203,210,220,.14);
 }
 
 .service.visible.settling,.service.visible.settling:hover {

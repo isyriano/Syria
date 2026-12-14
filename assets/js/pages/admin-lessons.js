@@ -6,7 +6,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const wait=p=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("انتهت مهلة الاتصال. حاول مجدداً.")),16000))]);
 async function boot(session){
  const run=++generation;user=session?.user||null;if(!user){location.replace("login.html");return;}
- try{const {data,error}=await wait(db.from("profiles").select("display_name,role").eq("id",user.id).maybeSingle());if(run!==generation)return;if(error||data?.role!=="admin"){note("هذه الصفحة مخصصة للأدمن فقط.");location.replace("lessons.html");return;}
+ try{const {data,error}=await wait(db.from("profiles").select("display_name,role").eq("id",user.id).maybeSingle());if(run!==generation)return;if(error||!(data?.role==="admin"||data?.role==="owner")){note("هذه الصفحة مخصصة للأدمن فقط.");location.replace("lessons.html");return;}
  $("adminGreeting").textContent="أهلاً، "+(data.display_name||user.email);await load(run);
  }catch(e){if(run===generation){$("adminLessonGrid").innerHTML=`<div class="empty-state">${esc(e.message)} <button class="btn small" id="retryAdmin">إعادة المحاولة</button></div>`;$("retryAdmin")?.addEventListener("click",()=>boot({user}));}}
 }

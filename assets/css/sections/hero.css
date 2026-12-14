@@ -16,9 +16,9 @@
   position: absolute;
   width: min(78vw,720px);
   aspect-ratio: 1;
-  border: 1px solid rgba(216,182,106,.12);
+  border: 1px solid rgba(203,210,220,.12);
   border-radius: 50%;
-  box-shadow: 0 0 0 22px rgba(216,182,106,.018),0 0 0 62px rgba(216,182,106,.014),inset 0 0 90px rgba(216,182,106,.035);
+  box-shadow: 0 0 0 22px rgba(203,210,220,.018),0 0 0 62px rgba(203,210,220,.014),inset 0 0 90px rgba(203,210,220,.035);
   animation: rotate 80s linear infinite;
 }
 
@@ -26,7 +26,7 @@
   content: "";
   position: absolute;
   inset: 12%;
-  border: 1px dashed rgba(216,182,106,.16);
+  border: 1px dashed rgba(203,210,220,.16);
   transform: rotate(45deg);
 }
 
@@ -49,17 +49,17 @@
 }
 
 .hero h1 {
-  font: 700 clamp(54px,10vw,112px)/1.08 Amiri,serif;
+  font: 700 clamp(54px,10vw,112px)/1.08 "Noto Sans Arabic",sans-serif;
   margin: 0;
   color: var(--gold2);
-  text-shadow: 0 0 35px rgba(216,182,106,.18);
+  text-shadow: 0 0 35px rgba(203,210,220,.18);
 }
 
 .hero h1 span {
   display: block;
   color: var(--white);
   font-size: .46em;
-  font-family: "IBM Plex Sans Arabic";
+  font-family: "Noto Sans Arabic";
   font-weight: 300;
   letter-spacing: 2px;
   margin-top: 18px;
